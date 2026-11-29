@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="onby Privacy Policy"
       effective="November 22, 2026"
-      updated="November 22, 2026"
+      updated="November 29, 2026"
     >
       <div className="flex flex-col gap-4">
         <P>
@@ -266,6 +266,10 @@ export default function PrivacyPage() {
             copy of recently
             loaded content on your device so it opens quickly, and holds
             usage records (Section 3.3) there briefly until they are sent.
+            If you add the onby widget to your Home Screen or Lock Screen,
+            the App also stores on your device the events the widget shows
+            (events you saved and upcoming events from organizations you
+            follow). The widget reads only that copy and sends nothing.
           </li>
           <li>
             <B>Crash and error data.</B> The App uses Sentry to report
