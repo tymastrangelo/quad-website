@@ -85,8 +85,10 @@ export default function PrivacyPage() {
           <B>Browsing without an account.</B> Anyone can open the App and
           browse “Around Elon,” a set of public events in and around the
           town of Elon, without creating an account. In that mode we do
-          not ask for your name or email address, we do not record what
-          you look at, and the App does not ask for your location. As with
+          not ask for your name or email address, we do not keep a record
+          of what you look at, and the App does not ask for your location.
+          If the App crashes or hits an error, a crash report (Section
+          3.4) may still be sent; it is not tied to an account. As with
           any app or website, our servers and hosting providers receive
           the technical details of each request, such as your IP address
           (Section 3.4). Each school’s own listings, saving events,
@@ -178,8 +180,7 @@ export default function PrivacyPage() {
         <UL>
           <li>Saved events</li>
           <li>
-            Club memberships, follows, and join requests (including request
-            status)
+            Club memberships and follows
           </li>
           <li>Club administrator role assignments</li>
           <li>
@@ -234,10 +235,10 @@ export default function PrivacyPage() {
         <P>
           We do not record what you type anywhere in the App other than
           searches and your feedback answers. This usage information does
-          not include your location coordinates or your contacts. It can
-          include one fact related to location, described in Section 3.5:
-          that you opened an event from a nearby alert. You can turn usage
-          logging off (see Section 11.7).
+          not include your location coordinates or your contacts, and
+          opening an event from a nearby alert is not logged as such
+          (Section 3.5). You can turn usage logging off (see Section
+          11.7).
         </P>
 
         <Sub>3.4 Automatic and Device Data</Sub>
@@ -251,8 +252,10 @@ export default function PrivacyPage() {
           <li>
             <B>Device type indicator.</B> We check whether you are using a
             physical device (rather than an emulator) to determine whether
-            to attempt push notification registration. We do not collect
-            device identifiers, IMEI, or advertising IDs.
+            to attempt push notification registration. Apart from the push
+            notification token and a per-install identifier that crash
+            reports carry (both described in this section), we do not
+            collect device identifiers, IMEI, or advertising IDs.
           </li>
           <li>
             <B>Session data.</B> Your authentication session (access token
@@ -316,12 +319,10 @@ export default function PrivacyPage() {
           told that it happened or where you were.
         </P>
         <P>
-          <B>The one thing we can learn.</B> If you tap a nearby alert and
-          usage logging is on (Section 3.3), we record that you opened that
-          event from a nearby alert. That record implies you were near that
-          event at that time. It contains no coordinates, it is only
-          created if you tap the alert, and it is not created at all if you
-          have turned usage logging off (Section 11.7).
+          <B>Tapping a nearby alert.</B> Opening an event from a nearby
+          alert is recorded the same way as opening it from any other
+          link. We do not record that it came from a nearby alert, so the
+          usage log does not show that you were near that event.
         </P>
         <P>
           <B>Turning it off.</B> You can turn Near me off with the Near me
@@ -448,8 +449,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <B>Club administration:</B> enabling club administrators to
-            edit their club’s profile, create posts, review join requests,
-            and see who follows their clubs.
+            edit their club’s profile, create posts, and see who follows
+            their clubs.
           </li>
           <li>
             <B>Support and feedback:</B> receiving and responding to your
@@ -520,7 +521,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             The administrators of a club can see the names and avatars of
-            the people who follow that club or have asked to join it.
+            the people who follow that club.
           </li>
           <li>
             Your email address and push notification token are never
@@ -567,8 +568,10 @@ export default function PrivacyPage() {
             <B>Resend (resend.com):</B> transactional email delivery. Data
             processed: feedback message text, category, your user ID and
             email address, timestamp, and any image attachments you include
-            in a feedback submission; and the email address and school name
-            you enter in the request form on the Site.
+            in a feedback submission; the email address and school name
+            you enter in the request form on the Site; and, for the
+            sign-up and password-reset codes we email you, your email
+            address and the code.
           </li>
           <li>
             <B>Google (Gmail):</B> the onby team’s email inbox. Feedback
@@ -619,7 +622,7 @@ export default function PrivacyPage() {
         <P>
           Certain accounts hold elevated access privileges. Club
           administrators can view the names and avatars of their clubs’
-          followers and of people who asked to join. School administrator
+          followers. School administrator
           accounts and an approved list of senders can send broadcast
           notifications to all users at a school, and school administrator
           accounts can see activity totals for their school. The onby team
@@ -685,7 +688,7 @@ export default function PrivacyPage() {
       <LegalSection title="8. User-Generated Content and Public Storage">
         <Callout>
           Important: Images you upload to the App (including your profile
-          avatar, post images, and event or club images) are stored in
+          avatar, post images, and club images) are stored in
           publicly accessible cloud storage buckets. This means that anyone
           who obtains the direct URL to an image can view it, regardless of
           whether they have an account. Do not upload images you wish to
@@ -705,7 +708,7 @@ export default function PrivacyPage() {
           is active or as needed to provide the App’s services. When you
           delete your account (see Section 11), we initiate a cascade
           deletion of your profile, saved events, posts, likes, club
-          memberships and follows, join requests, notification records,
+          memberships and follows, notification records,
           notification preferences, block list, calendar subscription
           link, usage records, and feedback answers. Your uploaded avatar
           image is also deleted on a best effort basis.
@@ -796,7 +799,8 @@ export default function PrivacyPage() {
             club you also follow; turn “Show me on events I save” on or
             off where your school offers it (it is off unless you turn it
             on); and see and undo your blocks. You can block someone from
-            a notification they sent you. A blocked person cannot invite
+            a post, an invite or share list, a “saved by” list, or a
+            notification they sent you. A blocked person cannot invite
             you or share posts with you, and neither of you is shown to
             the other on saved events.
           </li>

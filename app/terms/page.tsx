@@ -143,8 +143,9 @@ export default function TermsPage() {
         </P>
         <P>
           You can report an event or a post from inside the App, and we
-          review reports. You can block another user from a notification
-          they sent you; a blocked user cannot invite you to events or
+          review reports. You can block another user from a post, an invite
+          or share list, a “saved by” list, or a notification they sent
+          you; a blocked user cannot invite you to events or
           share posts with you. Invitations are for telling someone about
           an event they may want. Do not use them to send unwanted,
           repeated, or bulk messages; we limit how many you can send and
@@ -156,7 +157,7 @@ export default function TermsPage() {
       <LegalSection title="5. Your Content">
         <P>
           You retain ownership of the content you submit to the App,
-          including posts, captions, images, and club or event information
+          including posts, captions, images, and club information
           (“Your Content”). You are solely responsible for Your Content and
           represent that you have the rights necessary to share it and that
           it does not violate these Terms or any law.
@@ -173,7 +174,7 @@ export default function TermsPage() {
         </P>
         <Callout>
           Important: Images you upload (including profile avatars, post
-          images, and event or club images) are stored in publicly
+          images, and club images) are stored in publicly
           accessible cloud storage. Anyone with the direct image URL can
           view it, whether or not they have an account. Do not upload
           images you wish to keep private.
@@ -184,8 +185,8 @@ export default function TermsPage() {
         <P>
           Certain users are designated as club administrators with the
           ability to edit their club’s profile, create posts where a school
-          has posts turned on (which notifies the club’s followers), review
-          join requests, and see who follows their clubs. If you are a club
+          has posts turned on (which notifies the club’s followers), and see
+          who follows their clubs. If you are a club
           administrator, you agree to use these capabilities responsibly,
           to keep club information accurate, and to respect the privacy of
           members and followers. You may not use member or follower
