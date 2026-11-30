@@ -20,8 +20,9 @@ export function Navbar({
   const prefix = campus.path === "/" ? "" : campus.path;
   const links = campus.key === "onby" ? [...LINKS, { href: "#find", label: "Your school" }] : LINKS;
   const prefixed = links.map((l) => ({ ...l, href: `${prefix}${l.href}` }));
+  // On phones the nav scrolls away with the page, so only the bottom bar follows you down.
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4">
+    <header className="absolute inset-x-0 top-4 z-50 px-4 md:fixed">
       <nav
         className="relative mx-auto flex h-14 max-w-4xl items-center justify-between rounded-full border border-line bg-[var(--nav-glass)] pr-2 pl-5 shadow-soft backdrop-blur-xl md:grid"
         style={{ gridTemplateColumns: "1fr auto 1fr" }}
