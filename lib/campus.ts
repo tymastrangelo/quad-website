@@ -118,11 +118,11 @@ const onby: Campus = {
     },
     {
       q: "Where do I get it?",
-      a: "App Store and Google Play, once your campus is on onby.",
+      a: "The App Store, on iPhone. Android is coming.",
     },
   ],
   cta: {
-    body: "Free, on iPhone and Android.",
+    body: "Free on iPhone. Android is coming.",
     fine: "One campus at a time",
   },
   footer: {
@@ -201,11 +201,11 @@ const elon: Campus = {
     },
     {
       q: "Where do I get it?",
-      a: "App Store and Google Play.",
+      a: "The App Store, on iPhone. Android is coming.",
     },
   ],
   cta: {
-    body: "Free, on iPhone and Android.",
+    body: "Free on iPhone. Android is coming.",
     fine: "Elon University",
   },
   footer: {

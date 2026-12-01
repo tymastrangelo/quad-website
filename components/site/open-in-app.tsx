@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { APP_STORE_URL } from "./store-badges";
 
 // Only routes the app actually shares: /event/<id>, /club/<id>, /post/<id>, with an optional
 // ?source=… tag. Anything else is ignored so this page can never be used to build an arbitrary link.
@@ -42,9 +42,9 @@ export function OpenInApp() {
       ) : null}
       <p className="mt-6 text-sm text-ink-soft">
         Don’t have it yet?{" "}
-        <Link href="/#download" className="font-medium text-brand hover:underline">
+        <a href={APP_STORE_URL} className="font-medium text-brand hover:underline">
           Get onby
-        </Link>
+        </a>
         , then come back to this link.
       </p>
     </>

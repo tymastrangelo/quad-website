@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-/* Neither store listing is live yet, so both badges pop a
-   "coming soon" bubble instead of linking out. When a listing goes
-   live, swap that badge back to an <a> with the real URL. */
+export const APP_STORE_URL = "https://apps.apple.com/us/app/onby/id6837833026";
+
+/* Google Play isn't live yet, so its badge pops a "coming soon" bubble
+   instead of linking out. When it goes live, swap it for a StoreLink. */
 function ComingSoonBadge({ src, alt }: { src: string; alt: string }) {
   const [pressed, setPressed] = useState(false);
 
@@ -37,10 +38,23 @@ function ComingSoonBadge({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+function StoreLink({ href, src, alt }: { href: string; src: string; alt: string }) {
+  return (
+    <a
+      href={href}
+      className="rounded-lg transition-[opacity,transform] hover:opacity-85 active:scale-[0.96]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className="h-13 w-auto" />
+    </a>
+  );
+}
+
 export function StoreBadges() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
-      <ComingSoonBadge
+      <StoreLink
+        href={APP_STORE_URL}
         src="/badge-app-store.svg"
         alt="Download on the App Store"
       />
