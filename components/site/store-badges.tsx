@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { androidOpen } from "@/lib/android";
 
 export const APP_STORE_URL = "https://apps.apple.com/us/app/onby/id6837833026";
 
@@ -58,10 +59,11 @@ export function StoreBadges() {
         src="/badge-app-store.svg"
         alt="Download on the App Store"
       />
-      <ComingSoonBadge
-        src="/badge-google-play.svg"
-        alt="Get it on Google Play"
-      />
+      {androidOpen ? (
+        <StoreLink href="/android" src="/badge-google-play.svg" alt="Get it on Google Play" />
+      ) : (
+        <ComingSoonBadge src="/badge-google-play.svg" alt="Get it on Google Play" />
+      )}
     </div>
   );
 }
