@@ -216,6 +216,10 @@ const elon: Campus = {
 
 export const CAMPUSES: Record<CampusKey, Campus> = { onby, elon };
 
+/* On the shared-link page: who can open what, for someone who can't sign in. */
+export const OPEN_NOTE =
+  "Elon’s events need an @elon.edu email. Public events around town open in the app without an account.";
+
 export function campusFromPath(pathname: string): CampusKey {
   return pathname.startsWith("/elon") ? "elon" : "onby";
 }

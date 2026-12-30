@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { OPEN_NOTE } from "@/lib/campus";
 import { APP_STORE_URL } from "./store-badges";
 
 // Only routes the app actually shares: /event/<id>, /club/<id>, /post/<id>, with an optional
@@ -56,6 +57,13 @@ export function OpenInApp() {
           ? "This link doesn’t point at anything in onby. It may have been cut off when it was copied."
           : BODY[device]}
       </p>
+      {to !== null ? (
+        <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-pretty text-ink-soft">
+          {/* Android already hears this in the line above. */}
+          {device !== "android" ? "onby is on iPhone for now. " : null}
+          {OPEN_NOTE}
+        </p>
+      ) : null}
       {to && device === "ios" ? (
         <a
           href={`onby:/${to}`}
