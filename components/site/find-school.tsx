@@ -181,6 +181,7 @@ export function FindSchool() {
               <button
                 type="button"
                 onClick={reset}
+                disabled={status === "sending"}
                 className="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-brand hover:bg-brand-soft"
               >
                 Change
