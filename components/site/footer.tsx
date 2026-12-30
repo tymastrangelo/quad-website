@@ -38,7 +38,7 @@ export function Footer({ campus }: { campus: Campus }) {
             <OnbyWordmark />
           </div>
           <p className="text-sm text-ink-soft">{campus.footer.blurb}</p>
-          <p className="text-xs text-ink-soft/80">{campus.footer.note}</p>
+          <p className="text-xs text-ink-soft">{campus.footer.note}</p>
         </div>
         <div className="flex gap-16">
           {COLUMNS.map((col) => (

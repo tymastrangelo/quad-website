@@ -180,7 +180,7 @@ export function FindSchool() {
                 setOpen(true);
               }}
               onKeyDown={onKeyDown}
-              className="h-13 w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-soft/70 disabled:cursor-default"
+              className="h-13 w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-soft disabled:cursor-default"
             />
             {pick && (
               <button
@@ -302,7 +302,7 @@ export function FindSchool() {
                         placeholder="School name"
                         value={otherName}
                         onChange={(e) => setOtherName(e.target.value)}
-                        className="h-12 rounded-full border border-line bg-surface px-5 text-base text-ink outline-none placeholder:text-ink-soft/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                        className="h-12 rounded-full border border-line bg-surface px-5 text-base text-ink outline-none placeholder:text-ink-soft focus-visible:ring-2 focus-visible:ring-brand/50"
                       />
                     </>
                   )}
@@ -319,7 +319,7 @@ export function FindSchool() {
                       placeholder={`you@${domainHint}`}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="h-12 flex-1 rounded-full border border-line bg-surface px-5 text-base text-ink outline-none placeholder:text-ink-soft/70 focus-visible:ring-2 focus-visible:ring-brand/50"
+                      className="h-12 flex-1 rounded-full border border-line bg-surface px-5 text-base text-ink outline-none placeholder:text-ink-soft focus-visible:ring-2 focus-visible:ring-brand/50"
                     />
                     {/* honeypot: real people never see or fill this */}
                     <input
