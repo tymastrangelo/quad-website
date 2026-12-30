@@ -116,7 +116,12 @@ export function FindSchool() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "sending" || trap) return;
+    if (status === "sending") return;
+    // Autofill can fill the hidden field for a real person, so say it didn't send.
+    if (trap) {
+      setStatus("error");
+      return;
+    }
     const school =
       pick?.kind === "school"
         ? `${pick.school.name} (${pick.school.country}${pick.school.state ? ", " + pick.school.state : ""})`
