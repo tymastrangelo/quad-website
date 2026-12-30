@@ -3,6 +3,8 @@
    per school. Every section reads its copy from here; nothing campus
    specific lives in a component. Voice: Tyler, first person, plain. */
 
+import { ANDROID_COPY } from "./android";
+
 export type CampusKey = "onby" | "elon";
 
 export type Campus = {
@@ -117,11 +119,11 @@ const onby: Campus = {
     },
     {
       q: "Where do I get it?",
-      a: "The App Store. iPhone only for now.",
+      a: ANDROID_COPY.faq,
     },
   ],
   cta: {
-    body: "Free. iPhone only for now.",
+    body: ANDROID_COPY.cta,
     fine: "One campus at a time",
   },
   footer: {
@@ -199,11 +201,11 @@ const elon: Campus = {
     },
     {
       q: "Where do I get it?",
-      a: "The App Store. iPhone only for now.",
+      a: ANDROID_COPY.faq,
     },
   ],
   cta: {
-    body: "Free. iPhone only for now.",
+    body: ANDROID_COPY.cta,
     fine: "Elon University",
   },
   footer: {
