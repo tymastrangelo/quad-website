@@ -17,9 +17,10 @@ export function Navbar({
   campus: Campus;
   onSelect?: (key: CampusKey) => void;
 }) {
-  const prefix = campus.path === "/" ? "" : campus.path;
   const links = campus.key === "onby" ? [...LINKS, { href: "#find", label: "Your school" }] : LINKS;
-  const prefixed = links.map((l) => ({ ...l, href: `${prefix}${l.href}` }));
+  // Full paths, because /privacy, /terms and /open show this nav too and have none of these sections.
+  const prefixed = links.map((l) => ({ ...l, href: `${campus.path}${l.href}` }));
+  const downloadHref = `${campus.path}#download`;
   // On phones the nav scrolls away with the page, so only the bottom bar follows you down.
   return (
     <header className="absolute inset-x-0 top-4 z-50 px-4 md:fixed">
@@ -46,13 +47,13 @@ export function Navbar({
             asChild
             className="rounded-full bg-brand px-5 font-semibold text-white transition-[background-color,scale] duration-150 ease-out hover:bg-brand-deep enabled:active:scale-[0.96]"
           >
-            <a href="#download">
+            <a href={downloadHref}>
               <Download data-slot="icon" />
               Get the app
             </a>
           </Button>
         </div>
-        <MobileMenu links={prefixed} />
+        <MobileMenu links={prefixed} downloadHref={downloadHref} />
       </nav>
     </header>
   );

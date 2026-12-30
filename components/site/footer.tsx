@@ -23,7 +23,6 @@ const COLUMNS = [
 ];
 
 export function Footer({ campus }: { campus: Campus }) {
-  const home = campus.path === "/" ? "" : campus.path;
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-16 md:flex-row md:justify-between">
@@ -48,7 +47,7 @@ export function Footer({ campus }: { campus: Campus }) {
               {col.links.map((link) => (
                 <a
                   key={link.label}
-                  href={link.href.startsWith("/#") ? `${home}${link.href.slice(1)}` : link.href}
+                  href={link.href.startsWith("/#") ? `${campus.path}${link.href.slice(1)}` : link.href}
                   className="text-sm text-ink-soft transition-colors hover:text-ink"
                 >
                   {link.label}

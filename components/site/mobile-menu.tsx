@@ -8,7 +8,13 @@ import { cn } from "@/lib/utils";
 /* Phone-width navigation: one round button that opens a card under the
    nav with the section links and the download button. Closes on a link
    tap, outside tap or Escape. */
-export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
+export function MobileMenu({
+  links,
+  downloadHref,
+}: {
+  links: { href: string; label: string }[];
+  downloadHref: string;
+}) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -66,7 +72,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
           asChild
           className="mt-2 h-12 w-full rounded-full bg-brand text-base font-semibold text-white hover:bg-brand-deep"
         >
-          <a href="#download" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+          <a href={downloadHref} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
             <Download data-slot="icon" />
             Get the app
           </a>

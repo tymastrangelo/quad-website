@@ -14,11 +14,11 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "onby | Everything happening on campus",
   description:
-    "onby puts every event and org at your school in one app. It works with the events system your campus already uses, or runs on its own if there isn’t one.",
+    "onby puts the events and orgs at your school in one app. It works with the events system your campus already uses, or runs on its own if there isn’t one.",
   openGraph: {
     title: "onby | Everything happening on campus. Come on by.",
     description:
-      "Every event and org at your school in one app, alongside your campus’s events system or on its own.",
+      "The events and orgs at your school in one app, alongside your campus’s events system or on its own.",
     type: "website",
     images: ["/onby-icon.png"],
   },

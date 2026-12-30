@@ -33,12 +33,12 @@ const onby: Campus = {
   toggle: "onby",
   title: "onby | Everything happening on campus",
   description:
-    "onby puts every event and org at your school in one app. It works with the events system your campus already uses, or runs on its own if there isn’t one.",
+    "onby puts the events and orgs at your school in one app. It works with the events system your campus already uses, or runs on its own if there isn’t one.",
   screenshot: "/screens/onby-home.png",
   screenshotAlt:
-    "The onby Home tab: a live event happening now, what’s up next for you, and today’s events from the orgs you follow",
+    "The onby Home tab: a live event happening now, what’s up next for you, and today’s events at your school",
   where: "For any campus.",
-  lead: "One app for every event and org at your school. onby works with the system your campus already uses, or runs on its own if there isn’t one.",
+  lead: "One app for the events and orgs at your school. onby works with the system your campus already uses, or runs on its own if there isn’t one.",
   does: [
     {
       title: "A feed of your orgs",
@@ -50,16 +50,15 @@ const onby: Campus = {
     },
     {
       title: "A map of where things are",
-      body: "Every event is on a campus map with walking directions, because finding the room is half the battle.",
+      body: "Every event is on a campus map, and one tap opens it in Maps for directions, because finding the room is half the battle.",
     },
   ],
   also: [
-    "Save an event and get a reminder before it starts.",
     "Send any event to your calendar.",
-    "Invite a friend to an event from inside the app.",
+    "Invite people who follow the same orgs, or send anyone a link.",
     "Choose which notifications you get, with quiet hours enforced on the server.",
     "School email only. No public profiles.",
-    "Every org has a page with its upcoming events, meeting times and how to reach it.",
+    "Every org has a page with its upcoming events and links, plus meeting times when the org adds them.",
   ],
   fit: {
     heading: "How it fits your school",
@@ -105,7 +104,7 @@ const onby: Campus = {
     },
     {
       q: "Who can use it?",
-      a: "Students at a campus onby runs on, with their school email. Signup is checked on the server, so each campus stays its own community.",
+      a: "Students, faculty and staff at a campus onby runs on, with their school email. Signup is checked on the server, so each campus stays its own community.",
     },
     { q: "Does it cost anything?", a: "No. No ads, no paid tier." },
     {
@@ -139,12 +138,12 @@ const elon: Campus = {
   navSuffix: "for Elon",
   title: "onby for Elon | Everything happening on campus",
   description:
-    "onby pulls your orgs’ PhoenixCONNECT events into one feed and reminds you before they start.",
+    "onby pulls your orgs’ PhoenixCONNECT events into one feed and reminds you before the ones you save.",
   screenshot: "/screens/elon-home.png",
   screenshotAlt:
-    "The onby Home tab for Elon in Elon’s colors: Research Help Desk live at Belk Library, Men’s Basketball vs UNCG up next at Schar Center, and today’s events",
+    "The onby Home tab for Elon in Elon’s colors: sample events, with one live now, one up next, and more later today",
   where: "Elon University.",
-  lead: "onby pulls your orgs’ PhoenixCONNECT events into one feed and reminds you before they start.",
+  lead: "onby pulls your orgs’ PhoenixCONNECT events into one feed and reminds you before the ones you save.",
   does: [
     {
       title: "A feed of your orgs",
@@ -156,13 +155,12 @@ const elon: Campus = {
     },
     {
       title: "A map of where things are",
-      body: "Every event is on a campus map with walking directions, because finding the right room in Moseley is half the battle.",
+      body: "Every event is on a campus map, and one tap opens it in Maps for directions, because finding the right room in Moseley is half the battle.",
     },
   ],
   also: [
-    "Save an event and get a reminder before it starts.",
     "Send any event to your calendar.",
-    "Invite a friend to an event from inside the app.",
+    "Invite people who follow the same orgs, or send anyone a link.",
     "Choose which notifications you get, with quiet hours enforced on the server.",
     "@elon.edu only. No public profiles.",
     "Read only. Events come from PhoenixCONNECT and link back to it.",
@@ -170,7 +168,7 @@ const elon: Campus = {
   orgs: {
     heading: "If you run an org",
     body: "You don’t have to do anything. Keep posting events on PhoenixCONNECT like you already do. Students who follow you see them in onby, with a reminder before they start, and every event links back to your PhoenixCONNECT page. If you’d rather not be in it, tell me and your org is out the same day.",
-    pilot: "onby starts at Elon with a set of approved organizations. Everything else is on PhoenixCONNECT, one tap away, and the list can grow from there.",
+    pilot: "onby starts at Elon with a set of approved organizations. Everything else is on PhoenixCONNECT, and the list can grow from there.",
   },
   steps: ["Sign in with your @elon.edu email.", "Follow a few orgs.", "Show up."],
   faq: [
@@ -189,7 +187,7 @@ const elon: Campus = {
     },
     {
       q: "Why do I only see some orgs?",
-      a: "onby starts with a set of approved organizations so I can measure how it goes. Everything else is on PhoenixCONNECT, one tap away, and the list can grow from there.",
+      a: "onby starts with a set of approved organizations so I can measure how it goes. Everything else is on PhoenixCONNECT, and the list can grow from there.",
     },
     {
       q: "Will it spam me?",
