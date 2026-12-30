@@ -9,26 +9,33 @@ import { OnbyWordmark } from "./brand-mark";
 
 /* Phone widths only: once the hero's own button scrolls away, a small bar
    keeps the download one thumb away. It steps aside when the real download
-   section is on screen, and respects the home indicator inset. */
+   section or the footer is on screen, and respects the home indicator inset. */
 export function StickyCta({ campus }: { campus: Campus }) {
   const [pastHero, setPastHero] = useState(false);
   const [atDownload, setAtDownload] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
 
   useEffect(() => {
     const hero = document.querySelector("[data-hero-cta]");
     const download = document.getElementById("download");
-    if (!hero || !download) return;
+    const footer = document.querySelector("footer");
+    if (!hero || !download || !footer) return;
     const heroObs = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting), { threshold: 0 });
     const dlObs = new IntersectionObserver(([e]) => setAtDownload(e.isIntersecting), { threshold: 0.2 });
+    // On a short screen the download section is mostly gone at the bottom of the page, and the bar
+    // would sit on the last lines of the footer with no way to scroll them clear.
+    const footObs = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { threshold: 0 });
     heroObs.observe(hero);
     dlObs.observe(download);
+    footObs.observe(footer);
     return () => {
       heroObs.disconnect();
       dlObs.disconnect();
+      footObs.disconnect();
     };
   }, []);
 
-  const show = pastHero && !atDownload;
+  const show = pastHero && !atDownload && !atFooter;
 
   return (
     <div
