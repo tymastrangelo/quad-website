@@ -41,6 +41,7 @@ export function FindSchool() {
   const [status, setStatus] = useState<Status>("idle");
   const root = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const emailId = useId();
   const otherId = useId();
@@ -77,6 +78,8 @@ export function FindSchool() {
     setOpen(false);
     setStatus("idle");
     if (opt.kind === "school") setQuery(opt.school.name);
+    // The search box is disabled now, so hand focus to what just appeared.
+    requestAnimationFrame(() => resultRef.current?.focus());
   };
 
   const reset = () => {
@@ -237,6 +240,7 @@ export function FindSchool() {
             </ul>
           )}
 
+          <div ref={resultRef} tabIndex={-1} className="outline-none">
           {/* picked: live campus */}
           {pick?.kind === "school" && live && (
             <div className="mt-3 flex flex-col gap-3 rounded-[22px] bg-brand-soft/70 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -343,6 +347,7 @@ export function FindSchool() {
               )}
             </form>
           )}
+          </div>
 
           {loadError && !pick && (
             <p className="mt-3 px-4 text-sm text-ink-soft">
