@@ -30,7 +30,9 @@ export function CampusMenu({
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
+  const openedByHover = useRef(false);
   const menuId = useId();
 
   useEffect(() => {
@@ -51,6 +53,7 @@ export function CampusMenu({
 
   const hoverOpen = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    if (!open) openedByHover.current = true;
     setOpen(true);
   };
   const hoverClose = () => {
@@ -69,7 +72,11 @@ export function CampusMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          // Hover already opened it, so the click that follows must not close it again.
+          if (!(open && openedByHover.current)) setOpen((v) => !v);
+          openedByHover.current = false;
+        }}
         className="flex items-baseline gap-1.5 rounded-full py-1 pr-1 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
       >
         <OnbyWordmark />
