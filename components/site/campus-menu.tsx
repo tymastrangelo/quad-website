@@ -41,7 +41,9 @@ export function CampusMenu({
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      if (root.current?.contains(document.activeElement)) trigger.current?.focus();
+      setOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -60,14 +62,34 @@ export function CampusMenu({
     closeTimer.current = window.setTimeout(() => setOpen(false), 160);
   };
 
+  // Arrow keys, as a screen reader expects from a menu. Down also opens it.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    setOpen(true);
+    requestAnimationFrame(() => {
+      const items = Array.from(root.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? []);
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const next = at < 0 ? (step > 0 ? 0 : items.length - 1) : (at + step + items.length) % items.length;
+      items[next]?.focus();
+    });
+  };
+
   return (
     <div
       ref={root}
       className="relative"
+      onKeyDown={onKeyDown}
+      onBlur={(e) => {
+        // Tabbing past the last item closes it.
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
       onPointerEnter={(e) => e.pointerType === "mouse" && hoverOpen()}
       onPointerLeave={(e) => e.pointerType === "mouse" && hoverClose()}
     >
       <button
+        ref={trigger}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -117,6 +139,7 @@ export function CampusMenu({
                   ? (e) => {
                       e.preventDefault();
                       onSelect(item.key);
+                      trigger.current?.focus();
                       setOpen(false);
                     }
                   : () => setOpen(false)

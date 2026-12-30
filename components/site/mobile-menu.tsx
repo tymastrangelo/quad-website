@@ -17,6 +17,7 @@ export function MobileMenu({
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
   useEffect(() => {
@@ -25,7 +26,9 @@ export function MobileMenu({
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      if (root.current?.contains(document.activeElement)) trigger.current?.focus();
+      setOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -38,6 +41,7 @@ export function MobileMenu({
   return (
     <div ref={root} className="md:hidden">
       <button
+        ref={trigger}
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
