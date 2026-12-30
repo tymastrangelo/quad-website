@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="onby Privacy Policy"
       effective="November 22, 2026"
-      updated="November 29, 2026"
+      updated="December 29, 2026"
     >
       <div className="flex flex-col gap-4">
         <P>
@@ -129,8 +129,8 @@ export default function PrivacyPage() {
           <li>
             Posts you publish (images and captions) for a club you
             administer, and likes on posts. Posts are a feature that each
-            school can turn on or off; they are currently turned off for
-            Elon University.
+            school can turn on or off; they are turned on for Elon
+            University.
           </li>
           <li>
             Event invitations and shared posts you send to other users at
