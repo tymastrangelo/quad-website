@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
       { source: "/get", destination: "https://apps.apple.com/us/app/onby/id6837833026", permanent: false },
     ];
   },
+  // A shared link's preview says whether it is an event, a club or a post. The address doesn't change.
+  async rewrites() {
+    return {
+      beforeFiles: ["event", "club", "post"].map((kind) => ({
+        source: "/open",
+        has: [{ type: "query" as const, key: "to", value: `/${kind}/.*` }],
+        destination: `/open/${kind}`,
+      })),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
