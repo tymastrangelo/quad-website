@@ -10,11 +10,17 @@ import {
   Sub,
   UL,
 } from "@/components/site/legal";
+import { shareMeta } from "@/lib/share";
+
+const title = "Privacy Policy | onby";
+const description =
+  "How Quad Software, LLC collects, uses, stores, and protects your personal information in the onby app.";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | onby",
-  description:
-    "How Quad Software, LLC collects, uses, stores, and protects your personal information in the onby app.",
+  title,
+  description,
+  alternates: { canonical: "/privacy" },
+  ...shareMeta({ path: "/privacy", title, description }),
 };
 
 export default function PrivacyPage() {

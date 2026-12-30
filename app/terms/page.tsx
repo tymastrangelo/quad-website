@@ -10,11 +10,17 @@ import {
   P,
   UL,
 } from "@/components/site/legal";
+import { shareMeta } from "@/lib/share";
+
+const title = "Terms of Service | onby";
+const description =
+  "The Terms of Service governing your use of the onby mobile application, operated by Quad Software, LLC.";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | onby",
-  description:
-    "The Terms of Service governing your use of the onby mobile application, operated by Quad Software, LLC.",
+  title,
+  description,
+  alternates: { canonical: "/terms" },
+  ...shareMeta({ path: "/terms", title, description }),
 };
 
 function PrivacyLink() {

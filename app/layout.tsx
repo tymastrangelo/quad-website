@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import { MotionProvider } from "@/components/site/motion-provider";
+import { shareMeta } from "@/lib/share";
 import "./globals.css";
 
 // Web fallback for the app's rounded display face (SF Pro Rounded on Apple).
@@ -12,16 +13,16 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://joinonby.com"),
   title: "onby | Everything happening on campus",
   description:
     "onby puts the events and orgs at your school in one app. It works with the events system your campus already uses, or runs on its own if there isn’t one.",
-  openGraph: {
+  ...shareMeta({
     title: "onby | Everything happening on campus. Come on by.",
     description:
       "The events and orgs at your school in one app, alongside your campus’s events system or on its own.",
-    type: "website",
-    images: ["/onby-icon.png"],
-  },
+    path: "/",
+  }),
 };
 
 export const viewport: Viewport = {
