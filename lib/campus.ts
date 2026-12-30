@@ -24,7 +24,7 @@ export type Campus = {
   steps: string[];
   faq: { q: string; a: string }[];
   cta: { body: string; fine: string };
-  footer: { blurb: string; note: string; affiliation: string };
+  footer: { blurb: string; note: string; credit?: string; affiliation: string };
 };
 
 const onby: Campus = {
@@ -42,7 +42,7 @@ const onby: Campus = {
   does: [
     {
       title: "A feed of your orgs",
-      body: "Follow the orgs you care about and their events come to you, soonest first. Nothing from orgs you don’t follow.",
+      body: "Follow the orgs you care about and their events come to you, soonest first. Everything else on onby is there to browse.",
     },
     {
       title: "Reminders you set yourself",
@@ -66,18 +66,18 @@ const onby: Campus = {
     modes: [
       {
         title: "Alongside what you have",
-        body: "If your school already uses an events platform, onby reads the public events from it and adds what’s missing: a real app, reminders, a map. Orgs keep posting where they do today, nothing is written back, and every event links to the original.",
+        body: "If your school already uses an events platform, onby reads the events shared with everyone or with students and staff, and adds what’s missing: a real app, reminders, a map. Orgs keep posting where they do today, nothing is written back, and every event links to the original.",
       },
       {
         title: "On its own",
-        body: "If there’s nothing in place yet, onby can be your campus’s events home, running on its own backend. Orgs register and manage their pages in the app, and campus staff get insights and announcements to keep things moving.",
+        body: "If there’s nothing in place yet, onby can be your campus’s events home, running on its own backend. Orgs would get their own pages in the app, and I’d build event posting with your campus before it opens.",
       },
     ],
     note: "Either way, onby carries your school’s name and colors, and only your school email gets in.",
   },
   orgs: {
     heading: "If you run an org",
-    body: "There’s nothing new to learn. If your school already has an events system, keep posting there, and students who follow you see your events in onby with a reminder before they start. If onby is your campus’s system, register your org in the app and you’re set. Either way, if you’d rather not be in it, tell me and you’re out the same day.",
+    body: "There’s nothing new to learn. If your school already has an events system, keep posting there. Students who follow you see your events in onby, and anyone who saves one gets a reminder before it starts. If onby is your campus’s system, register your org in the app and you’re set. Either way, if you’d rather not be in it, tell me and you’re out the same day.",
     pilot: "onby comes to one campus at a time, and I work with each school to set it up the way that fits. Want it at yours? Find your school below and leave your email.",
   },
   steps: ["Sign in with your school email.", "Follow a few orgs.", "Show up."],
@@ -88,7 +88,7 @@ const onby: Campus = {
     },
     {
       q: "My school already has an events system. Does onby replace it?",
-      a: "No, it works alongside it. Your school’s system is still where orgs register, post events and take sign-ups. onby reads the public events, never writes anything back, and links to the original every time.",
+      a: "No, it works alongside it. Your school’s system is still where orgs register, post events and take sign-ups. onby reads events shared with everyone or with students and staff, never writes anything back, and links to the original every time.",
     },
     {
       q: "What if my school doesn’t have one?",
@@ -100,7 +100,7 @@ const onby: Campus = {
     },
     {
       q: "How does my org get on it?",
-      a: "If onby reads from your school’s events system, there’s nothing to set up: your public events show up on their own, and I won’t ask you to post twice. If onby is your campus’s system, register your org in the app.",
+      a: "If onby reads from your school’s events system, there’s nothing to set up: events you share with everyone or with students and staff show up on their own, and I won’t ask you to post twice. If onby is your campus’s system, register your org in the app.",
     },
     {
       q: "Who can use it?",
@@ -113,15 +113,15 @@ const onby: Campus = {
     },
     {
       q: "What do you collect?",
-      a: "Public event and org information, and what you save or follow inside the app. No rosters, no attendance. You can block people and delete your account from inside the app.",
+      a: "Your name, school email and class year, what you save, follow, search and tap in the app, and any feedback you give, including whether you made it to an event. No official rosters or check-ins. You can turn usage logging off, block people and delete your account in the app.",
     },
     {
       q: "Where do I get it?",
-      a: "The App Store, on iPhone. Android is coming.",
+      a: "The App Store. iPhone only for now.",
     },
   ],
   cta: {
-    body: "Free on iPhone. Android is coming.",
+    body: "Free. iPhone only for now.",
     fine: "One campus at a time",
   },
   footer: {
@@ -147,7 +147,7 @@ const elon: Campus = {
   does: [
     {
       title: "A feed of your orgs",
-      body: "Follow the orgs you care about and their PhoenixCONNECT events come to you, soonest first. Nothing from orgs you don’t follow.",
+      body: "Follow the orgs you care about and their PhoenixCONNECT events come to you, soonest first. Everything else on onby is there to browse.",
     },
     {
       title: "Reminders you set yourself",
@@ -167,7 +167,7 @@ const elon: Campus = {
   ],
   orgs: {
     heading: "If you run an org",
-    body: "You don’t have to do anything. Keep posting events on PhoenixCONNECT like you already do. Students who follow you see them in onby, with a reminder before they start, and every event links back to your PhoenixCONNECT page. If you’d rather not be in it, tell me and your org is out the same day.",
+    body: "You don’t have to do anything. Keep posting events on PhoenixCONNECT like you already do. Students who follow you see them in onby, and anyone who saves one gets a reminder before it starts. Every event links back to your PhoenixCONNECT page. If you’d rather not be in it, tell me and your org is out the same day.",
     pilot: "onby starts at Elon with a set of approved organizations. Everything else is on PhoenixCONNECT, and the list can grow from there.",
   },
   steps: ["Sign in with your @elon.edu email.", "Follow a few orgs.", "Show up."],
@@ -179,11 +179,11 @@ const elon: Campus = {
     { q: "Does it cost anything?", a: "No. No ads, no paid tier." },
     {
       q: "Does it replace PhoenixCONNECT?",
-      a: "No. PhoenixCONNECT is still where orgs register, post events and take sign-ups. onby reads the public events, never writes anything back, and links to PhoenixCONNECT every time.",
+      a: "No. PhoenixCONNECT is still where orgs register, post events and take sign-ups. onby reads events shared with everyone or with students and staff, never writes anything back, and links to PhoenixCONNECT every time.",
     },
     {
       q: "How does my org get on it?",
-      a: "There’s nothing to set up. If your org posts public events on PhoenixCONNECT and is part of the pilot, they show up. I don’t take event submissions and I won’t ask you to post twice.",
+      a: "There’s nothing to set up. If your org is part of the pilot and posts events for everyone, or for students and staff, on PhoenixCONNECT, they show up. Members-only events stay out. I don’t take event submissions and I won’t ask you to post twice.",
     },
     {
       q: "Why do I only see some orgs?",
@@ -195,20 +195,21 @@ const elon: Campus = {
     },
     {
       q: "What do you collect?",
-      a: "Public event and org information from PhoenixCONNECT, and what you save or follow inside the app. No rosters, no attendance. You can block people and delete your account from inside the app.",
+      a: "Your name, school email and class year, what you save, follow, search and tap in the app, and any feedback you give, including whether you made it to an event. No official rosters or check-ins. You can turn usage logging off, block people and delete your account in the app.",
     },
     {
       q: "Where do I get it?",
-      a: "The App Store, on iPhone. Android is coming.",
+      a: "The App Store. iPhone only for now.",
     },
   ],
   cta: {
-    body: "Free on iPhone. Android is coming.",
+    body: "Free. iPhone only for now.",
     fine: "Elon University",
   },
   footer: {
     blurb: "Built at Elon, by a student, for students. Everything happening on campus. Come on by.",
     note: "onby is read only. Events come from PhoenixCONNECT and link back to it.",
+    credit: "Supported by an Elon Innovates grant.",
     affiliation: "Not affiliated with Elon University.",
   },
 };

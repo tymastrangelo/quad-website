@@ -39,6 +39,7 @@ export function Footer({ campus }: { campus: Campus }) {
           </div>
           <p className="text-sm text-ink-soft">{campus.footer.blurb}</p>
           <p className="text-xs text-ink-soft">{campus.footer.note}</p>
+          {campus.footer.credit ? <p className="text-xs text-ink-soft">{campus.footer.credit}</p> : null}
         </div>
         <div className="flex gap-16">
           {COLUMNS.map((col) => (
