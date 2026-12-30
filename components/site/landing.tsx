@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CAMPUSES, campusFromPath, type CampusKey } from "@/lib/campus";
 import { Cta } from "./cta";
@@ -23,11 +24,19 @@ export function Landing({ initial }: { initial: CampusKey }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const campus = CAMPUSES[key];
 
+  // The address decides the campus. Next keeps this page mounted (or mounts it with the campus of
+  // the first load) when a link or the back button lands on the other one, so read it each time.
+  const pathname = usePathname();
   useEffect(() => {
-    const onPop = () => setKey(campusFromPath(window.location.pathname));
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
+    const sync = () => {
+      const current = campusFromPath(window.location.pathname);
+      setKey(current);
+      document.title = CAMPUSES[current].title;
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [pathname]);
 
   const select = useCallback(
     (next: CampusKey) => {
