@@ -46,9 +46,13 @@ export function FindSchool() {
   const otherId = useId();
 
   const ensureLoaded = () => {
-    if (schools || loadError) return;
+    if (schools) return;
+    // After a failure the next focus or keystroke tries again; loadSchools shares one request.
     loadSchools()
-      .then(setSchools)
+      .then((list) => {
+        setSchools(list);
+        setLoadError(false);
+      })
       .catch(() => setLoadError(true));
   };
 
