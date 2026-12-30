@@ -59,7 +59,10 @@ export function CampusMenu({
     setOpen(true);
   };
   const hoverClose = () => {
-    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
+    closeTimer.current = window.setTimeout(() => {
+      openedByHover.current = false;
+      setOpen(false);
+    }, 160);
   };
 
   // Arrow keys, as a screen reader expects from a menu. Down also opens it.
@@ -96,8 +99,9 @@ export function CampusMenu({
         aria-controls={menuId}
         onClick={() => {
           // Hover already opened it, so the click that follows must not close it again.
-          if (!(open && openedByHover.current)) setOpen((v) => !v);
+          const openedByHoverNow = openedByHover.current;
           openedByHover.current = false;
+          setOpen((v) => openedByHoverNow || !v);
         }}
         className="flex items-baseline gap-1.5 rounded-full py-1 pr-1 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
       >
