@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // iOS fetches this file (no extension) to learn that joinonby.com/open links belong to the app;
   // it has to be served as JSON.
+  // Android reads /.well-known/assetlinks.json for the same links. Its fingerprint is a placeholder:
+  // replace it with the Play App Signing SHA-256 from Play Console before this goes live. A placeholder
+  // live is harmless (Android just opens the website instead of the app), but do not merge it that way.
   // The address printed on table stands and other promo. It is temporary on purpose (307, never
   // cached), so it can point somewhere else later (say, a page that picks the store per phone once
   // Android is out) and no printed code has to change.
@@ -27,6 +30,10 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+      {
+        source: "/.well-known/assetlinks.json",
         headers: [{ key: "Content-Type", value: "application/json" }],
       },
     ];
