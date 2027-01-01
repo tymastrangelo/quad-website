@@ -28,7 +28,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="onby Privacy Policy"
       effective="November 22, 2026"
-      updated="December 29, 2026"
+      updated="January 1, 2027"
     >
       <div className="flex flex-col gap-4">
         <P>
@@ -338,9 +338,9 @@ export default function PrivacyPage() {
           your phone. The rest of the App works without location.
         </P>
         <P>
-          <B>Maps.</B> The map is drawn by your device’s map service (Apple
-          Maps on iPhone), which receives requests for the map area being
-          displayed, as with any app that shows a map, under that
+          <B>Maps.</B> The map is drawn by a map service: Apple Maps on
+          iPhone, and on Android, Google Maps when a map is shown. That
+          service receives requests for the map area being displayed, as with any app that shows a map, under that
           provider’s own privacy policy. If you ask for directions to an
           event, the App hands the venue to your device’s maps app.
           Coordinates stored in our database relate to campus buildings and
@@ -460,7 +460,10 @@ export default function PrivacyPage() {
           </li>
           <li>
             <B>Support and feedback:</B> receiving and responding to your
-            in-app feedback or support requests.
+            in-app feedback or support requests. If you attach screenshots
+            or photos to feedback (up to 3), they are sent to the onby
+            team’s inbox with your message and used only to answer you and
+            fix things.
           </li>
           <li>
             <B>Security and integrity:</B> detecting fraud, enforcing our
@@ -600,6 +603,12 @@ export default function PrivacyPage() {
             never used for it.
           </li>
           <li>
+            <B>Google Maps Platform (Android only):</B> draws the campus map
+            on Android phones when a map is shown. Data processed: requests
+            for the map area being displayed, under Google’s own privacy
+            policy.
+          </li>
+          <li>
             <B>Apple App Store and Google Play Store:</B> app distribution.
             Data processed: standard store level data associated with app
             downloads, governed by Apple’s and Google’s own privacy
@@ -697,8 +706,10 @@ export default function PrivacyPage() {
           avatar, post images, and club images) are stored in
           publicly accessible cloud storage buckets. This means that anyone
           who obtains the direct URL to an image can view it, regardless of
-          whether they have an account. Do not upload images you wish to
-          keep private.
+          whether they have an account. Put simply: profile photos and
+          images on club posts are stored at web addresses that anyone
+          with the exact link can open, even without an onby account, so
+          don’t upload anything you want kept private.
         </Callout>
         <P>
           Text you post (captions) is visible to other users who can view
